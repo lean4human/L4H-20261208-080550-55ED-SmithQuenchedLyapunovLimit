@@ -24,6 +24,30 @@
           "value": "若极限存在，同一概率律下几乎所有 iid 样本路径都有共同的衰减率。定理 5.3 控制的是下极限。"
         }
       },
+      "review": {
+        "boundary_cases": "N = 1 gives zero rate. Exact zero averages give +∞ at those lengths. Laws supported in one quaternionic subalgebra give zero rate throughout.",
+        "correspondence": {
+          "conclusion": "For each common law almost all paths have one shared finite limiting decay rate along every positive prefix length.",
+          "correspondence": "The Lean product law supplies independent coordinate variables of common measure μ. The n-th average is the paper's A_(n+1) and the target takes convergence of the corresponding extended-real rate to a real witness chosen before the path quantifier.",
+          "definitions": "Section 2.1 fixes the Euclidean norm and signed octonion multiplication. Definition 2.1 gives the uniform ordered full binary tree average. Section 5 supplies the iid unit-sphere setting.",
+          "hypotheses": "Each common law is a Borel probability measure on the real unit octonion sphere. The source's positive-liminf estimate has additional hypotheses specific to that estimate.",
+          "reviewer": "site-review-z4h6TKcJQd9P8lmBT4KdgjW4--fJ-2jw5GBjZo6YfvM",
+          "scope": "The existence clause of Open Problem 7.1 is frozen with an explicit finite-real reading and the continuous log extension at zero. The S⁶ and Fano closed-form clauses and Open Problems 7.2 and 7.3 have distinct conclusions.",
+          "source_statement": "Terence R. Smith asks for almost-sure existence of a deterministic quenched Lyapunov limit in the final sentence of Open Problem 7.1 of arXiv:2611.38059v1. Its first sentence gives the full-sequence logarithmic expression."
+        },
+        "dependencies": "The target imports Mathlib only. The frozen Lean 4.35.0 environment pins Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. The paper's Theorem 5.3 and Table 3 supply partial evidence.",
+        "domains": "Real unit octonions, Borel probability laws on the unit sphere, and paths indexed by the naturals with the common iid product measure.",
+        "evidence": {
+          "audit_sha256": "775fc5c9843e0f78b4d3c44a0d1ad366ac5fa19ce6ab4b66ffb23ae24f984450",
+          "owner_pull_request": 1,
+          "proposal_sha256": "96c035970970e5f5880601b448e4e36095f6c441eb7066dbcb4dbd7dcf1d5f9e"
+        },
+        "nonvacuity": "The unit sphere contains e₀ and admits its Dirac probability measure. The resulting constant path has rate zero at all lengths. The source also supplies several non-quaternionic ensembles.",
+        "preparer": "site-publication-95852a769f647f1c5836e4b27de0e9d5d0f0188a",
+        "reviewer": "site-review-z4h6TKcJQd9P8lmBT4KdgjW4--fJ-2jw5GBjZo6YfvM",
+        "source_sha256": "701ed9da33101b87bf98b7f690af2d765b557bcb4bcf63061a3fb5f3ae121175",
+        "target_digest": "381f633c5f5e8332173f000fe5e918903e5ac70282ee07b7ba02603978424e0f"
+      },
       "source": {
         "authors": [
           "Terence R. Smith"
@@ -34,7 +58,7 @@
         "revision": "95852a769f647f1c5836e4b27de0e9d5d0f0188a",
         "sha256": "701ed9da33101b87bf98b7f690af2d765b557bcb4bcf63061a3fb5f3ae121175"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "381f633c5f5e8332173f000fe5e918903e5ac70282ee07b7ba02603978424e0f"
     }
   }
