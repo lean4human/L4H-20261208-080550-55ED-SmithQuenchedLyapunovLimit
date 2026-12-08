@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-based natural indexing corresponds to the first positive length at n = 0. Purely atomic laws, including a unit point mass, are included alongside continuous and mixed laws.",
+      "clause": "common-law-and-iid-prefixes",
+      "conclusion": "At each n, the map from Fin (n + 1) takes exactly x 0 through x n from one sample path. Full-sequence convergence is measured under the product law for this same path.",
+      "definitions": "The subtype of the Euclidean sphere carries its inherited Borel measurable space. The infinite product of the repeated measure has independent evaluation maps, each with marginal μ.",
+      "dependencies": "Mathlib's sphere subtype, IsProbabilityMeasure, Measure.infinitePi and the independence and marginal theorems for its coordinates give the probability semantics.",
+      "hypotheses": "The probability typeclass supplies total mass one. No non-quaternionic support condition is required for the existence question. Remark 5.4 uses that condition to obtain a strict positive liminf bound.",
+      "nonvacuity": "The real unit e₀ has Euclidean norm one. Its Dirac measure is a Borel probability law and the coordinate sequence is almost surely constant at e₀.",
+      "quantifiers": "The target takes every probability measure on the unit sphere and defines one product law on all countably infinite sequences of factors.",
+      "scope_and_credit": "The opening paragraph of Section 5 provides Smith's common-law iid model. The almost-sure existence clause of Open Problem 7.1 is formulated in that model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real axis element e₀ is a two-sided unit. Equal imaginary basis indices contribute −1 in the scalar coordinate. For distinct imaginary factors, reversing their order reverses the sign.",
+      "clause": "octonion-coordinates",
+      "conclusion": "The coordinate operation is bilinear and gives the paper's real octonion multiplication on each pair of basis vectors, hence on all vectors.",
+      "definitions": "The scalar coordinate contains a₀b₀ minus the imaginary dot product. Each imaginary coordinate contains the real-imaginary terms and signed contributions from the cyclic triples in equation (4).",
+      "dependencies": "The frozen product uses the seven explicit oriented triples, their cyclic rotations, WithLp.toLp 2 and finite sums over real coordinates.",
+      "hypotheses": "The signed products are fixed in the orthonormal basis from Section 2.1. The EuclideanSpace norm supplies the Euclidean norm used by the sphere and the rate.",
+      "nonvacuity": "The norm-one coordinate vectors are available as admissible factors. For example the first oriented line yields e₁e₂ = e₄ and e₂e₁ = −e₄.",
+      "quantifiers": "All eight coordinates vary over the reals. Each of the seven imaginary coordinates is indexed by the corresponding nonzero Fin 8 index.",
+      "scope_and_credit": "Smith specifies the multiplication and norm in equations (3)–(5). The coordinate construction follows the Lean4Human and TrureTuring formalization used for the separate rigidity question in Open Problem 7.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the only tree returns the single input. At N = 2 the only tree returns the product in input order. The indexing covers all positive lengths.",
+      "clause": "uniform-catalan-average",
+      "conclusion": "The tree sum is multiplied by the inverse of catalan n in ℝ, giving the uniform average from equation (8) with N = n + 1.",
+      "definitions": "Leaves are represented by BinaryTree.nil. At a node, Fin.castAdd selects its left block and Fin.natAdd selects the consecutive right block. The attached finset supplies the index equality for each tree.",
+      "dependencies": "Mathlib BinaryTree, treesOfNumNodesEq and catalan supply the tree model and cardinality theorem. The frozen membership lemma translates between internal nodes and leaves.",
+      "hypotheses": "The same ordered prefix of unit factors is passed to every tree of that length. Mathlib gives the cardinality catalan n for this tree finset.",
+      "nonvacuity": "Catalan numbers are positive. The sum has at least one tree at every length, for example the tree formed by repeatedly appending one right leaf.",
+      "quantifiers": "For each n ≥ 0, the average includes each ordered full binary tree with n + 1 leaves once.",
+      "scope_and_credit": "Smith's Definition 2.1 and equations (7)–(8) fix the tree evaluation and uniform weighting. The tree law is the one used in Open Problem 7.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the radius is one and the rate is zero. Exact zero averages can occur at finite lengths for Fano inputs, for example at N = 3 in Table 1.",
+      "clause": "rate-and-zero-averages",
+      "conclusion": "Every length contributes to the single sequence of extended-real rates. A sequence converging to a finite point has only finitely many top terms, because a bounded neighborhood of the limit excludes top.",
+      "definitions": "The radius is the Euclidean norm of the prefix average. At radius zero the rate is EReal.top. At a positive radius it is the real quotient −log(radius)/(n + 1) embedded into EReal.",
+      "dependencies": "The frozen rate applies Real.log on positive radii and uses the EReal topology so the continuous extension at zero enters the full path statement.",
+      "hypotheses": "Norm is nonnegative and n + 1 is positive, so a nonzero radius lies in the ordinary real logarithm's positive domain.",
+      "nonvacuity": "The all-real-unit path gives radius one at all lengths and rate zero. Exact-zero prefixes use the same definition of the rate with value top.",
+      "quantifiers": "The rate is defined for each positive prefix length and each infinite path, including paths with exact cancellation.",
+      "scope_and_credit": "Smith's expression in Open Problem 7.1 leaves log at zero implicit. The manuscript states the extension explicitly. Smith's Section 6 conditions the finite-length Fano means on nonzero averages.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A law supported in one quaternionic subalgebra has rate zero because each ordered product is the same unit octonion. The theorem's lower bound uses a strict hypothesis absent from this boundary case.",
+      "clause": "finite-deterministic-almost-sure-limit",
+      "conclusion": "The target asks for existence of a finite deterministic almost-sure rate for each common law. A solution must establish this for the full sequence and every common law, or disprove the universal claim.",
+      "definitions": "Tendsto atTop to the EReal neighborhood filter of the embedded real rate means convergence across all positive lengths N = n + 1.",
+      "dependencies": "The target uses Mathlib filters and the EReal topology. Smith's liminf estimate and numerical measurements enter the provenance of the question. The target itself uses the frozen definitions.",
+      "hypotheses": "All Borel probability laws in the iid unit-octonion setup are admitted. Equation (33) assumes the hypotheses of Theorem 5.3 for its positive lower bound.",
+      "nonvacuity": "The point mass at the real unit gives a concrete law with finite limit zero. More generally the domain admits both quaternionic and non-quaternionic laws.",
+      "quantifiers": "The universal quantifier over μ is outermost. For each μ one real rateLimit is chosen before the almost-everywhere path quantifier, so the limit is shared by almost every realization.",
+      "scope_and_credit": "Smith asks for almost-sure existence of λ(μ) and describes a deterministic limit in Open Problem 7.1. The finite codomain is the manuscript's explicit reading of Section 6's real-valued exponents. The two closed-form questions are separate clauses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "96c035970970e5f5880601b448e4e36095f6c441eb7066dbcb4dbd7dcf1d5f9e",
+  "repository": "lean4human/L4H-20261208-080550-55ED-SmithQuenchedLyapunovLimit",
+  "reviewer_operation": "site-review-z4h6TKcJQd9P8lmBT4KdgjW4--fJ-2jw5GBjZo6YfvM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first and final sentences of Smith's Open Problem 7.1 jointly specify the deterministic almost-sure existence question. Section 5 gives the common iid unit-sphere law and Definition 2.1 fixes the Catalan average for each positive prefix length. The frozen manuscript and Lean implement that law, the signed octonion multiplication and all ordered trees with equal weight. They quantify over all common laws, choose the rate before the almost-sure path quantifier, and use the full length sequence. The source leaves the codomain and exact-zero conventions implicit. The frozen manuscript explicitly interprets the real-valued exponent as a finite limit in the topology of EReal, with value +∞ for zero averages. Equation (33) gives a liminf bound under its stated hypotheses, and Table 3 gives finite-length numerical evidence, conditioned on nonzero Fano averages. The separate closed-form requests for the S⁶ and Fano laws fall outside the existence clause registered for this problem.",
+  "source_digest": "701ed9da33101b87bf98b7f690af2d765b557bcb4bcf63061a3fb5f3ae121175",
+  "target_id": "proposition"
+}

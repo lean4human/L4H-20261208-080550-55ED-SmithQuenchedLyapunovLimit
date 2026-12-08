@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the coordinates of $x=(x_1,x_2,\\ldots)$ are independent unit octonions of common law",
+      "id": "common-law-and-iid-prefixes",
+      "lean_fragment": "Measure.infinitePi (fun _ : ℕ => μ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Extend the multiplication by real bilinearity.",
+      "id": "octonion-coordinates",
+      "lean_fragment": "if l = k then a i * b j - a j * b i else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each internal node multiply the two subtree values in left-to-right order.",
+      "id": "uniform-catalan-average",
+      "lean_fragment": "(treesOfNumNodesEq n).attach",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a zero average, use the continuous extension",
+      "id": "rate-and-zero-averages",
+      "lean_fragment": "if radius = 0 then ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a finite real number $\\lambda(\\mu)$, depending only on $\\mu$",
+      "id": "finite-deterministic-almost-sure-limit",
+      "lean_fragment": "∃ rateLimit : ℝ, ∀ᵐ x ∂SmithQuenched.pathLaw μ,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-95852a769f647f1c5836e4b27de0e9d5d0f0188a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target gives the existence clause the finite-real interpretation stated in the frozen manuscript, with all positive prefixes and the extended-real value at exact cancellation.",
+      "credit": "Terence R. Smith posed Open Problem 7.1 in arXiv:2611.38059v1 on 26 November 2026 and provided the liminf estimate and Monte Carlo evidence. The coordinate and tree construction draws on the Lean4Human and TrureTuring formalization of Open Problem 7.3.",
+      "motivation": "An almost-sure limit would assign a deterministic exponential decay rate to the Catalan average for each common iid law. Smith identifies the dependence of the trees on all possible splits as an obstacle to a submultiplicative argument.",
+      "statement": "For every Borel probability law $\\mu$ on the unit sphere $S^7$ in the real octonions, does there exist a finite real number $\\lambda(\\mu)$, depending only on $\\mu$, such that the decay rates defined below converge to it along all positive integers $N$ for almost every path?\n\n$$\n\\lim_{N\\to\\infty} L_N(x)=\\lambda(\\mu)\n\\qquad (\\mathbf P_\\mu\\text{-a.s.}).\n$$",
+      "title": "Existence of the Quenched Lyapunov Limit for Catalan-Averaged Octonion Products (Smith 7.1)"
+    },
+    "zh": {
+      "contribution": "Lean 将存在性分句表述为所有正整数前缀上的几乎必然有限实极限，并在平均乘积恰好为零时使用扩展实数的正无穷值。",
+      "credit": "Terence R. Smith 于 2026 年 11 月 26 日提交的 arXiv:2611.38059v1 提出了开放问题 7.1，并给出下极限估计和蒙特卡洛数据。坐标乘法与树的构造沿用 Lean4Human 和 TrureTuring 处理第 7.3 题所用的形式化。",
+      "motivation": "若极限存在，每个共同概率律的几乎所有独立同分布路径会共享一个确定的 Catalan 平均衰减指数。Smith 指出，树的跨分割耦合妨碍直接应用次乘性论证。",
+      "statement": "对实八元数单位球面 $S^7$ 上的每个 Borel 概率律 $\\mu$，是否存在只依赖于 $\\mu$ 的有限实数 $\\lambda(\\mu)$，使下文定义的衰减率沿所有正整数 $N$、在几乎每条路径上收敛到该数？\n\n$$\n\\lim_{N\\to\\infty} L_N(x)=\\lambda(\\mu)\n\\qquad (\\mathbf P_\\mu\\text{-a.s.}).\n$$",
+      "title": "八元数乘积 Catalan 平均的淬火 Lyapunov 极限是否存在（Smith 7.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-080550-55ED-SmithQuenchedLyapunovLimit",
+  "review_scope": {
+    "boundary_cases": "N = 1 gives zero rate. Exact zero averages give +∞ at those lengths. Laws supported in one quaternionic subalgebra give zero rate throughout.",
+    "correspondence": {
+      "conclusion": "For each common law almost all paths have one shared finite limiting decay rate along every positive prefix length.",
+      "correspondence": "The Lean product law supplies independent coordinate variables of common measure μ. The n-th average is the paper's A_(n+1) and the target takes convergence of the corresponding extended-real rate to a real witness chosen before the path quantifier.",
+      "definitions": "Section 2.1 fixes the Euclidean norm and signed octonion multiplication. Definition 2.1 gives the uniform ordered full binary tree average. Section 5 supplies the iid unit-sphere setting.",
+      "hypotheses": "Each common law is a Borel probability measure on the real unit octonion sphere. The source's positive-liminf estimate has additional hypotheses specific to that estimate.",
+      "reviewer": "site-review-z4h6TKcJQd9P8lmBT4KdgjW4--fJ-2jw5GBjZo6YfvM",
+      "scope": "The existence clause of Open Problem 7.1 is frozen with an explicit finite-real reading and the continuous log extension at zero. The S⁶ and Fano closed-form clauses and Open Problems 7.2 and 7.3 have distinct conclusions.",
+      "source_statement": "Terence R. Smith asks for almost-sure existence of a deterministic quenched Lyapunov limit in the final sentence of Open Problem 7.1 of arXiv:2611.38059v1. Its first sentence gives the full-sequence logarithmic expression."
+    },
+    "dependencies": "The target imports Mathlib only. The frozen Lean 4.35.0 environment pins Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. The paper's Theorem 5.3 and Table 3 supply partial evidence.",
+    "domains": "Real unit octonions, Borel probability laws on the unit sphere, and paths indexed by the naturals with the common iid product measure.",
+    "nonvacuity": "The unit sphere contains e₀ and admits its Dirac probability measure. The resulting constant path has rate zero at all lengths. The source also supplies several non-quaternionic ensembles.",
+    "preparer": "site-publication-95852a769f647f1c5836e4b27de0e9d5d0f0188a",
+    "reviewer": "site-review-z4h6TKcJQd9P8lmBT4KdgjW4--fJ-2jw5GBjZo6YfvM",
+    "source_sha256": "701ed9da33101b87bf98b7f690af2d765b557bcb4bcf63061a3fb5f3ae121175",
+    "target_digest": "381f633c5f5e8332173f000fe5e918903e5ac70282ee07b7ba02603978424e0f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Terence R. Smith"
+    ],
+    "locator": "arXiv:2611.38059v1, Open Problem 7.1, final sentence, existence clause “Proving almost-sure existence of λ(μ)”, read with the deterministic limit in the first sentence and the iid law in the opening of §5.",
+    "path": "README.md",
+    "prior_credit": "Terence R. Smith posed Open Problem 7.1 and established the almost-sure liminf bound under the hypotheses of Theorem 5.3. The same paper gives the numerical measurements in Table 3. The Lean4Human target reuses the coordinate product and Catalan tree construction from its formalization of Smith 7.3, itself adapted from TrureTuring.",
+    "revision": "95852a769f647f1c5836e4b27de0e9d5d0f0188a",
+    "sha256": "701ed9da33101b87bf98b7f690af2d765b557bcb4bcf63061a3fb5f3ae121175"
+  },
+  "source_digest": "701ed9da33101b87bf98b7f690af2d765b557bcb4bcf63061a3fb5f3ae121175",
+  "sources": {
+    "README.md": {
+      "sha256": "701ed9da33101b87bf98b7f690af2d765b557bcb4bcf63061a3fb5f3ae121175"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nTerence R. Smith, arXiv:2611.38059v1, Open Problem 7.1, existence clause.\nThe coordinate product and tree construction follow the Lean4Human source\nfor Smith 7.3 and the corresponding TrureTuring formalization (Apache-2.0).\n-/\n\nopen scoped BigOperators Topology\nopen BinaryTree Filter MeasureTheory Metric\n\nabbrev SmithQuenched.Octonion := EuclideanSpace ℝ (Fin 8)\nabbrev SmithQuenched.UnitOctonion := sphere (0 : SmithQuenched.Octonion) 1\n\n/-- The positive cyclic orientations in Smith's equation (4). -/\ndef SmithQuenched.fanoLines : List (Fin 8 × Fin 8 × Fin 8) :=\n  [(1, 2, 4), (2, 3, 5), (3, 4, 6), (4, 5, 7), (5, 6, 1), (6, 7, 2), (7, 1, 3)]\n\ndef SmithQuenched.positiveTriples : List (Fin 8 × Fin 8 × Fin 8) :=\n  SmithQuenched.fanoLines.flatMap fun (i, j, k) => [(i, j, k), (j, k, i), (k, i, j)]\n\n/-- The bilinear extension of the signed basis multiplication in equations (3) and (4). -/\nnoncomputable def SmithQuenched.mul (a b : SmithQuenched.Octonion) :\n    SmithQuenched.Octonion :=\n  WithLp.toLp 2 fun k =>\n    if k = 0 then\n      a 0 * b 0 - ∑ i : Fin 7, a i.succ * b i.succ\n    else\n      a 0 * b k + a k * b 0 +\n        (SmithQuenched.positiveTriples.map fun (i, j, l) =>\n          if l = k then a i * b j - a j * b i else 0).sum\n\n/-- Each internal node multiplies the results from the two consecutive blocks in order. -/\nnoncomputable def SmithQuenched.treeProduct :\n    (t : BinaryTree Unit) → (Fin t.numLeaves → SmithQuenched.Octonion) → SmithQuenched.Octonion\n  | .nil, xs => xs ⟨0, by decide⟩\n  | .node _ l r, xs =>\n    SmithQuenched.mul\n      (SmithQuenched.treeProduct l (fun i => xs (Fin.castAdd r.numLeaves i)))\n      (SmithQuenched.treeProduct r (fun i => xs (Fin.natAdd l.numLeaves i)))\n\ntheorem SmithQuenched.mem_trees_iff_leaves (n : ℕ) (t : BinaryTree Unit) :\n    t ∈ treesOfNumNodesEq n ↔ t.numLeaves = n + 1 := by\n  rw [mem_treesOfNumNodesEq, numLeaves_eq_numNodes_succ]\n  omega\n\n/-- The Catalan average at length `n + 1`. Each tree has weight `1 / C_n`. -/\nnoncomputable def SmithQuenched.average (n : ℕ) (xs : Fin (n + 1) → SmithQuenched.Octonion) :\n    SmithQuenched.Octonion :=\n  (catalan n : ℝ)⁻¹ •\n    ∑ t ∈ (treesOfNumNodesEq n).attach,\n      SmithQuenched.treeProduct t.val\n        (fun i => xs (Fin.cast ((SmithQuenched.mem_trees_iff_leaves n t.val).mp t.property) i))\n\n/-- The iid law on infinite paths, with common Borel probability law `μ`. -/\nnoncomputable def SmithQuenched.pathLaw (μ : Measure SmithQuenched.UnitOctonion)\n    [IsProbabilityMeasure μ] : Measure (ℕ → SmithQuenched.UnitOctonion) :=\n  Measure.infinitePi (fun _ : ℕ => μ)\n\n/-- The extended-real decay rate of the prefix of length `n + 1`. -/\nnoncomputable def SmithQuenched.rate\n    (x : ℕ → SmithQuenched.UnitOctonion) (n : ℕ) : EReal :=\n  let radius := ‖SmithQuenched.average n (fun i => (x i.val).val)‖\n  if radius = 0 then ⊤ else ((-Real.log radius / ↑(n + 1) : ℝ) : EReal)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (μ : Measure SmithQuenched.UnitOctonion) [IsProbabilityMeasure μ],\n    ∃ rateLimit : ℝ, ∀ᵐ x ∂SmithQuenched.pathLaw μ,\n      Tendsto (SmithQuenched.rate x) atTop (𝓝 (rateLimit : EReal))\n",
+    "state": "preparing",
+    "target_digest": "381f633c5f5e8332173f000fe5e918903e5ac70282ee07b7ba02603978424e0f"
+  },
+  "target_id": "proposition"
+}
